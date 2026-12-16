@@ -60,10 +60,10 @@ npm run test:e2e  # playwright e2e tests
 The app is more built-out than a typical scaffold — most core screens (search, logging, feed, ranked lists, shelves, diagnostics, profile) have real implementations with Supabase queries, loading/error states, and unit + e2e tests. That said, it is not production-ready:
 
 - **No database schema/migrations in the repo.** Code references Supabase tables (`profiles`, `logs`, `follows`, `ranked_lists`, `ranked_list_items`) and columns (e.g. `shelves`, `genre`) that must exist for any of this to work, but there is no SQL/migration file defining them anywhere in the repo — the schema is implicit and undocumented.
-- **No `.env.example`** — required environment variables have to be inferred from source.
+- ~~No `.env.example`~~ — added; copy it to `.env.local`.
 - Several data paths have an "E2E test mode" branch (checking `localStorage` for `MUSICD_E2E_TEST_USER`/`MUSICD_E2E_LOGS`) alongside the real Supabase path, which is useful for tests but adds branching that should eventually be isolated from production code.
 - `components/log/album-search.tsx` has its own inline test-mode stub result, separate from the shared search flow — minor duplication.
 - Server-side Supabase client (`lib/supabase/server.ts`) falls back to the anon key if `SUPABASE_SERVICE_ROLE_KEY` isn't set, which is a workable dev fallback but should not be relied on for anything requiring elevated privileges.
-- No CI configuration was found in the repo (no `.github/workflows`), so lint/test/build are not automatically enforced.
+- ~~No CI~~ — a basic lint + unit test workflow now lives in `.github/workflows/ci.yml` (build and e2e not yet included).
 
 In short: the frontend and API-route logic for the core features are implemented, but the project is missing the database schema and environment documentation needed to actually stand it up from a fresh clone.
